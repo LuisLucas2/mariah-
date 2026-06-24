@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mariah Moura | Portfólio Fotográfico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #150d0a;
+    --bg-secondary: #21140f;
+    --accent-gold: #d9a05b;
+    --accent-gold-hover: #e5b87e;
+    --text-cream: #f5ece3;
+    --text-muted: rgba(245, 236, 227, 0.7);
+    --font-heading: 'Cinzel', serif;
+    --font-body: 'Outfit', sans-serif;
+    --font-accent: 'Great Vibes', cursive;
+  }
+
+  * { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+  }
+  
+  html { 
+    scroll-behavior: smooth; 
+  }
+  
+  body {
+    font-family: var(--font-body);
+    background: var(--bg-primary);
+    color: var(--text-cream);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--accent-gold);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-gold-hover);
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px;
+    background: rgba(21, 13, 10, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 100;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(217, 160, 91, 0.15);
+  }
+  
+  nav a {
+    color: var(--text-cream);
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity 0.3s, color 0.3s;
+    font-weight: 500;
+    position: relative;
+    padding: 4px 0;
+  }
+  
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--accent-gold);
+    transition: width 0.3s ease;
+  }
+  
+  nav a:hover { 
+    opacity: 1; 
+    color: var(--accent-gold); 
+  }
+  
+  nav a:hover::after {
+    width: 100%;
+  }
+
+  /* COVER / HERO */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 20px;
+    background: radial-gradient(ellipse at top, rgba(90, 58, 40, 0.6), var(--bg-primary) 70%);
+    position: relative;
+  }
+  
+  .cover-photo-label {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    color: rgba(245, 236, 227, 0.5);
+    text-transform: uppercase;
+    border: 1px dashed rgba(217, 160, 91, 0.3);
+    padding: 40px 60px;
+    border-radius: 6px;
+    margin-bottom: 30px;
+    background: rgba(33, 20, 15, 0.2);
+    transition: all 0.3s ease;
+  }
+
+  .cover-photo-label:hover {
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+  }
+  
+  .title-script {
+    font-family: var(--font-accent);
+    font-size: 48px;
+    color: var(--accent-gold);
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+    animation: fadeInDown 1.2s ease;
+  }
+  
+  .title-main {
+    font-family: var(--font-heading);
+    font-size: clamp(40px, 9vw, 80px);
+    letter-spacing: 12px;
+    font-weight: 700;
+    color: var(--text-cream);
+    margin: 5px 0;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.6);
+    position: relative;
+    z-index: 2;
+    animation: fadeIn 1.5s ease;
+  }
+  
+  .title-sub {
+    font-family: var(--font-body);
+    font-size: 14px;
+    letter-spacing: 8px;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    font-weight: 400;
+    position: relative;
+    z-index: 2;
+    animation: fadeInUp 1.2s ease;
+  }
+  
+  .cover-name { 
+    font-family: var(--font-heading);
+    font-size: 16px; 
+    margin-bottom: 8px; 
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 2;
+  }
+  
+  .cover-role { 
+    font-size: 12px; 
+    color: var(--text-muted); 
+    margin-bottom: 35px; 
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 2;
+  }
+  
+  .pill-row { 
+    display: flex; 
+    gap: 15px; 
+    flex-wrap: wrap; 
+    justify-content: center; 
+    position: relative;
+    z-index: 2;
+  }
+  
+  .pill {
+    background: rgba(33, 20, 15, 0.4);
+    border: 1px solid rgba(217, 160, 91, 0.3);
+    border-radius: 30px;
+    padding: 10px 24px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+  }
+
+  .pill:hover {
+    border-color: var(--accent-gold);
+    background: rgba(217, 160, 91, 0.1);
+    transform: translateY(-2px);
+  }
+  
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: rgba(245, 236, 227, 0.5);
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+
+  /* SECTION */
+  section { 
+    padding: 100px 6vw; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+  }
+  
+  .section-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  
+  .section-title {
+    font-family: var(--font-heading);
+    font-size: clamp(28px, 5vw, 44px);
+    letter-spacing: 6px;
+    color: var(--accent-gold);
+    font-weight: 600;
+  }
+  
+  .section-tagline {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 12px;
+    letter-spacing: 0.5px;
+  }
+  
+  .divider {
+    width: 60px; 
+    height: 1px;
+    background: var(--accent-gold);
+    margin: 20px auto;
+    opacity: 0.6;
+  }
+  
+  .tag-center { 
+    text-align: center; 
+    margin-bottom: 40px; 
+  }
+  
+  .tag-pill {
+    display: inline-block;
+    border: 1px solid rgba(217, 160, 91, 0.4);
+    border-radius: 30px;
+    padding: 8px 20px;
+    font-size: 10px;
+    color: var(--accent-gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: rgba(33, 20, 15, 0.2);
+  }
+
+  /* GRID */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+  }
+  
+  .ph {
+    background: var(--bg-secondary);
+    border: 1px solid rgba(217, 160, 91, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-align: center;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    aspect-ratio: 1/1;
+    font-family: var(--font-body);
+    padding: 20px;
+  }
+  
+  .ph:hover {
+    border-color: var(--accent-gold);
+    background: rgba(217, 160, 91, 0.05);
+    color: var(--accent-gold);
+    transform: translateY(-2px);
+  }
+
+  .span-2 { grid-column: span 2; }
+  .span-3 { grid-column: span 3; }
+  .span-6 { grid-column: span 6; aspect-ratio: 16/7; }
+  
+  @media (max-width: 900px) {
+    .span-6 { aspect-ratio: 16/9; }
+  }
+
+  @media (max-width: 700px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .span-2, .span-3, .span-6 { grid-column: span 2; aspect-ratio: 1/1; }
+  }
+
+  /* REVEAL ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* CLOSING */
+  .closing {
+    text-align: center;
+    padding: 120px 20px 80px;
+    background: radial-gradient(circle at bottom, rgba(217, 160, 91, 0.08), transparent 70%);
+  }
+  
+  .closing-title {
+    font-family: var(--font-heading);
+    font-size: clamp(24px, 4vw, 36px);
+    letter-spacing: 6px;
+    color: var(--accent-gold);
+    font-weight: 600;
+    margin-bottom: 15px;
+  }
+  
+  .closing-text {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .contact-block {
+    font-size: 13px;
+    color: var(--text-cream);
+    line-height: 2.2;
+    letter-spacing: 1px;
+    margin-bottom: 40px;
+  }
+  
+  .contact-block a { 
+    color: var(--text-cream); 
+    text-decoration: none; 
+    transition: color 0.3s;
+    border-bottom: 1px dashed rgba(245, 236, 227, 0.3);
+    padding-bottom: 2px;
+  }
+  
+  .contact-block a:hover { 
+    color: var(--accent-gold); 
+    border-bottom-color: var(--accent-gold);
+  }
+  
+  .cta-button {
+    display: inline-block;
+    border: 1px solid var(--accent-gold);
+    color: var(--accent-gold);
+    padding: 15px 36px;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    background: transparent;
+  }
+  
+  .cta-button:hover { 
+    background: var(--accent-gold); 
+    color: var(--bg-primary); 
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(217, 160, 91, 0.2);
+  }
+
+  /* WHATSAPP FLOAT BUTTON */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25d366;
+    color: #fff;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    z-index: 99;
+    transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s;
+    text-decoration: none;
+    opacity: 0;
+    visibility: hidden;
+    animation: pulse 2s infinite;
+  }
+  
+  .whatsapp-float.show {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+  }
+  
+  .whatsapp-float svg {
+    width: 32px;
+    height: 32px;
+    fill: currentColor;
+  }
+
+  /* KEYFRAMES */
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-8px); }
+    60% { transform: translateY(-4px); }
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#gestantes">Gestantes</a>
+  <a href="#bebes">Bebês</a>
+  <a href="#familia">Família</a>
+  <a href="#contato">Contato</a>
+</nav>
+
+<!-- CAPA -->
+<div class="cover">
+  <div class="cover-photo-label">[ FOTO DE CAPA, GESTANTE OU RECÉM-NASCIDO ]</div>
+  <div class="title-script">Mariah Moura</div>
+  <div class="title-main">PORTFÓLIO</div>
+  <div class="title-sub">Fotográfico</div>
+  <div class="cover-name">Mariah Moura | Fotografia Gestante e Família</div>
+  <div class="cover-role">Fotografia de Maternidade e Família</div>
+  <div class="pill-row">
+    <div class="pill">+55 77 9999-1856</div>
+    <div class="pill">mariahmoura@email.com</div>
+  </div>
+  <div class="scroll-hint">role para ver as histórias ↓</div>
+</div>
+
+<!-- INTRO -->
+<section style="text-align:center;" class="reveal">
+  <div class="section-title">HISTÓRIAS</div>
+  <div class="divider"></div>
+  <p class="closing-text">Cada barriga, cada bebê, cada casal, um capítulo guardado pra sempre.</p>
+</section>
+
+<!-- GESTANTES -->
+<section id="gestantes" class="reveal">
+  <div class="section-header">
+    <div class="section-title">GESTANTES</div>
+    <p class="section-tagline">A espera, o corpo e o amor que ainda não tem nome.</p>
+  </div>
+  <div class="tag-center"><span class="tag-pill">Ensaio Gestante, 2025</span></div>
+  <div class="grid">
+    <div class="ph span-3">Foto 1</div>
+    <div class="ph span-3">Foto 2</div>
+    <div class="ph span-6">Foto 3, destaque</div>
+    <div class="ph span-2">Foto 4</div>
+    <div class="ph span-2">Foto 5</div>
+    <div class="ph span-2">Foto 6</div>
+  </div>
+</section>
+
+<!-- BEBÊS -->
+<section id="bebes" class="reveal">
+  <div class="section-header">
+    <div class="section-title">BEBÊS</div>
+    <p class="section-tagline">A pele fina, o sono leve e o começo de tudo.</p>
+  </div>
+  <div class="tag-center"><span class="tag-pill">Sessão Recém-nascido, 2024</span></div>
+  <div class="grid">
+    <div class="ph span-6">Foto 1, destaque</div>
+    <div class="ph span-3">Foto 2</div>
+    <div class="ph span-3">Foto 3</div>
+    <div class="ph span-2">Foto 4</div>
+    <div class="ph span-2">Foto 5</div>
+    <div class="ph span-2">Foto 6</div>
+  </div>
+</section>
+
+<!-- FAMÍLIA -->
+<section id="familia" class="reveal">
+  <div class="section-header">
+    <div class="section-title">FAMÍLIA</div>
+    <p class="section-tagline">O colo, o olhar e quem segura essa história junto.</p>
+  </div>
+  <div class="tag-center"><span class="tag-pill">Sessão em Família, 2024</span></div>
+  <div class="grid">
+    <div class="ph span-3">Foto 1</div>
+    <div class="ph span-3">Foto 2</div>
+    <div class="ph span-6">Foto 3, destaque</div>
+    <div class="ph span-2">Foto 4</div>
+    <div class="ph span-2">Foto 5</div>
+    <div class="ph span-2">Foto 6</div>
+  </div>
+</section>
+
+<!-- FECHAMENTO / CONTATO -->
+<section id="contato" class="closing reveal">
+  <div class="closing-title">OBRIGADA POR VER</div>
+  <p class="closing-text">algumas das histórias que eu tive o privilégio de registrar.</p>
+  <div class="contact-block">
+    <a href="https://instagram.com/mariahmoura.fotografia" target="_blank">@mariahmoura.fotografia</a><br>
+    <a href="https://bio.site/mariahmou" target="_blank">bio.site/mariahmou</a><br>
+    <a href="https://wa.me/557799991856" target="_blank">+55 77 9999-1856</a><br>
+    mariahmoura@email.com
+  </div>
+  <a class="cta-button" href="https://wa.me/557799991856" target="_blank">Agendar sessão</a>
+</section>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a href="https://wa.me/557799991856" target="_blank" class="whatsapp-float" id="whatsappFloat" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.625 1.45 5.489.002 9.961-4.412 9.964-9.843.002-2.63-1.019-5.101-2.876-6.958-1.857-1.858-4.324-2.879-6.956-2.88-5.49-.001-9.96 4.412-9.963 9.84-.001 1.93.548 3.807 1.59 5.45l-.993 3.626 3.727-.977-.118-.066zm10.74-5.32c-.279-.14-1.646-.811-1.9-.903-.254-.093-.44-.139-.625.139-.186.279-.718.903-.88 1.088-.162.186-.324.208-.603.068-.279-.14-1.18-.435-2.249-1.39-.83-.74-1.39-1.653-1.552-1.932-.163-.279-.017-.43.122-.569.126-.125.279-.324.419-.486.139-.162.186-.279.279-.464.093-.186.046-.347-.023-.487-.069-.14-.625-1.505-.856-2.062-.225-.542-.454-.47-.625-.478-.162-.007-.347-.008-.532-.008-.185 0-.486.07-.741.347-.255.278-.973.951-.973 2.32 0 1.368.996 2.686 1.135 2.871.139.186 1.96 3.01 4.748 4.21.663.287 1.18.458 1.583.587.666.212 1.272.182 1.752.11.535-.08 1.646-.672 1.877-1.32.231-.647.231-1.203.162-1.32-.069-.117-.254-.185-.533-.324z"/>
+  </svg>
+</a>
+
+<script>
+  // SCROLL REVEAL ANIMATION
+  const revealElements = document.querySelectorAll('.reveal');
+  
+  const revealOnScroll = () => {
+    const triggerBottom = (window.innerHeight / 10) * 9;
+    
+    revealElements.forEach(el => {
+      const elTop = el.getBoundingClientRect().top;
+      
+      if (elTop < triggerBottom) {
+        el.classList.add('active');
+      }
+    });
+  };
+  
+  window.addEventListener('scroll', revealOnScroll);
+  // Trigger once on load
+  revealOnScroll();
+
+  // WHATSAPP FLOATING BUTTON VISIBILITY
+  const whatsappFloat = document.getElementById('whatsappFloat');
+  
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 200) {
+      whatsappFloat.classList.add('show');
+    } else {
+      whatsappFloat.classList.remove('show');
+    }
+  });
+</script>
+
+</body>
+</html>
